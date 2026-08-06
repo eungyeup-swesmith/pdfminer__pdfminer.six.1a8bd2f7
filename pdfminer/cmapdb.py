@@ -187,19 +187,16 @@ class FileUnicodeMap(UnicodeMap):
     def add_cid2unichr(self, cid: int, code: Union[PSLiteral, bytes, int]) -> None:
         assert isinstance(cid, int), str(type(cid))
         if isinstance(code, PSLiteral):
-            # Interpret as an Adobe glyph name.
             assert isinstance(code.name, str)
             unichr = name2unicode(code.name)
         elif isinstance(code, bytes):
-            # Interpret as UTF-16BE.
             unichr = code.decode("UTF-16BE", "ignore")
         elif isinstance(code, int):
             unichr = chr(code)
         else:
             raise PDFTypeError(code)
 
-        # A0 = non-breaking space, some weird fonts can have a collision on a cid here.
-        if unichr == "\u00a0" and self.cid2unichr.get(cid) == " ":
+        if unichr == "\u00a0" and self.cid2unichr.get(cid) != " ":
             return
         self.cid2unichr[cid] = unichr
 
