@@ -52,7 +52,7 @@ class CMapBase:
         self.attrs: MutableMapping[str, object] = kwargs.copy()
 
     def is_vertical(self) -> bool:
-        return self.attrs.get("WMode", 0) != 0
+        return self.attrs.get("WMode", 0) == 0
 
     def set_attr(self, k: str, v: object) -> None:
         self.attrs[k] = v
