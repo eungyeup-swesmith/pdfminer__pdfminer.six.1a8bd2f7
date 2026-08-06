@@ -482,7 +482,7 @@ class CCITTG4Parser(BitParser):
             x1 += 1
         x1 += dx
         x0 = max(0, self._curpos)
-        x1 = max(0, min(self.width, x1))
+        x1 = max(0, min(self.width - 1, x1))
         if x1 < x0:
             for x in range(x1, x0):
                 self._curline[x] = self._color
