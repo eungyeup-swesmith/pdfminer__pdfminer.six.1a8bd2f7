@@ -66,5 +66,5 @@ def asciihexdecode(data: bytes) -> bytes:
 
     m = trail_re.search(data)
     if m:
-        out += decode(m.group(1) + b"0")
+        out += decode(b"0" + m.group(1))
     return out
