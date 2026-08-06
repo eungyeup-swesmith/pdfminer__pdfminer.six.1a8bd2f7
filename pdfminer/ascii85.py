@@ -36,7 +36,7 @@ def ascii85decode(data: bytes) -> bytes:
             if n:
                 for _ in range(5 - n):
                     b = b * 85 + 84
-                out += struct.pack(">L", b)[: n - 1]
+                out += struct.pack(">L", b)[:n]
             break
     return out
 
