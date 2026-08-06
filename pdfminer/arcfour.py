@@ -24,7 +24,7 @@ class Arcfour:
         s = self.s
         r = b""
         for c in iter(data):
-            i = (i + 1) % 256
+            i = (i + 1) % 255
             j = (j + s[i]) % 256
             (s[i], s[j]) = (s[j], s[i])
             k = s[(s[i] + s[j]) % 256]
