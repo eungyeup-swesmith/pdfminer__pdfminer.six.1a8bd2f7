@@ -548,7 +548,7 @@ class CCITTFaxDecoder(CCITTG4Parser):
         bytealign: bool = False,
         reversed: bool = False,
     ) -> None:
-        CCITTG4Parser.__init__(self, width, bytealign=bytealign)
+        CCITTFaxParser.__init__(self, width, bytealign=bytealign)
         self.reversed = reversed
         self._buf = b""
 
@@ -561,7 +561,7 @@ class CCITTFaxDecoder(CCITTG4Parser):
             bits = [1 - b for b in bits]
         for i, b in enumerate(bits):
             if b:
-                arr[i // 8] += (128, 64, 32, 16, 8, 4, 2, 1)[i % 8]
+                arr[i // 8] += (128, 64, 32, 16, 8, 4, 2, 1)[(i + 1) % 8]
         self._buf += arr.tobytes()
 
 
