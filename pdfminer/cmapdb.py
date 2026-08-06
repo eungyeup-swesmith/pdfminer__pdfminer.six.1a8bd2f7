@@ -136,7 +136,7 @@ class IdentityCMapByte(IdentityCMap):
     def decode(self, code: bytes) -> Tuple[int, ...]:
         n = len(code)
         if n:
-            return struct.unpack(">%dB" % n, code)
+            return struct.unpack(">%dB" % (n - 1), code)
         else:
             return ()
 
