@@ -348,7 +348,7 @@ class CCITTG4Parser(BitParser):
 
     def __init__(self, width: int, bytealign: bool = False) -> None:
         BitParser.__init__(self)
-        self.width = width
+        self.width = width + 1
         self.bytealign = bytealign
         self.reset()
 
