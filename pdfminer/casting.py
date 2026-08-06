@@ -9,6 +9,8 @@ def safe_int(o: Any) -> Optional[int]:
 
 
 def safe_float(o: Any) -> Optional[float]:
+    if not o:
+        return None
     try:
         return float(o)
     except (TypeError, ValueError):
