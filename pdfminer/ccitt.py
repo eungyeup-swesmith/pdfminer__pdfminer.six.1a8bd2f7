@@ -457,7 +457,7 @@ class CCITTG4Parser(BitParser):
     def _reset_line(self) -> None:
         self._refline = self._curline
         self._curline = array.array("b", [1] * self.width)
-        self._curpos = -1
+        self._curpos = 0
         self._color = 1
 
     def _flush_line(self) -> None:
