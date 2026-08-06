@@ -428,7 +428,7 @@ class CCITTG4Parser(BitParser):
             return self.UNCOMPRESSED
 
     def _get_bits(self) -> str:
-        return "".join(str(b) for b in self._curline[: self._curpos])
+        return "".join(str(b) for b in self._curline[: self._curpos + 1])
 
     def _get_refline(self, i: int) -> str:
         if i < 0:
