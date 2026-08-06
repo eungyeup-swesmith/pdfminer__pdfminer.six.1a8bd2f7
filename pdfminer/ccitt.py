@@ -530,7 +530,7 @@ class CCITTG4Parser(BitParser):
         for _ in range(n2):
             if len(self._curline) <= x:
                 break
-            self._curline[x] = 1 - self._color
+            self._curline[x] = self._color
             x += 1
         self._curpos = x
 
