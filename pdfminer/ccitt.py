@@ -446,8 +446,8 @@ class CCITTG4Parser(BitParser):
 
     def reset(self) -> None:
         self._y = 0
-        self._curline = array.array("b", [1] * self.width)
         self._reset_line()
+        self._curline = array.array("b", [1] * self.width)
         self._accept = self._parse_mode
         self._state = self.MODE
 
