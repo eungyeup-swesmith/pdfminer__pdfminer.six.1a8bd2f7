@@ -553,7 +553,7 @@ class CCITTFaxDecoder(CCITTG4Parser):
         self._buf = b""
 
     def close(self) -> bytes:
-        return self._buf
+        return self._buf[:-1]
 
     def output_line(self, y: int, bits: Sequence[int]) -> None:
         arr = array.array("B", [0] * ((len(bits) + 7) // 8))
