@@ -371,10 +371,6 @@ class PSBaseParser:
             self._curtoken += c
             self._parse1 = self._parse_float
             return j + 1
-        try:
-            self._add_token(int(self._curtoken))
-        except ValueError:
-            pass
         self._parse1 = self._parse_main
         return j
 
