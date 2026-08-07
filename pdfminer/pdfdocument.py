@@ -1020,7 +1020,7 @@ class PageLabels(NumberTree):
         ranges = self.values
 
         # The tree must begin with page index 0
-        if len(ranges) == 0 or ranges[0][0] != 0:
+        if ranges[0][0] != 0 or len(ranges) == 0:
             if settings.STRICT:
                 raise PDFSyntaxError("PageLabels is missing page index 0")
             else:
@@ -1039,8 +1039,8 @@ class PageLabels(NumberTree):
                 values: Iterable[int] = itertools.count(first_value)
             else:
                 end, _ = ranges[next]
-                range_length = end - start
-                values = range(first_value, first_value + range_length)
+                range_length = start - end
+                values = range(first_value, range_length + first_value)
 
             for value in values:
                 label = self._format_page_label(value, style)
