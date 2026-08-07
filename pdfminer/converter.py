@@ -61,7 +61,7 @@ from pdfminer.utils import (
 log = logging.getLogger(__name__)
 
 
-class PDFLayoutAnalyzer(PDFTextDevice):
+class PDFLayoutAnalyzer():
     cur_item: LTLayoutContainer
     ctm: Matrix
 
