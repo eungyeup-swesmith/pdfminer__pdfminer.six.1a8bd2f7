@@ -28,13 +28,6 @@ class LZWDecoder:
             r = 8 - self.bpos
             if bits <= r:
                 # |-----8-bits-----|
-                # |-bpos-|-bits-|  |
-                # |      |----r----|
-                v = (v << bits) | ((self.buff >> (r - bits)) & ((1 << bits) - 1))
-                self.bpos += bits
-                break
-            else:
-                # |-----8-bits-----|
                 # |-bpos-|---bits----...
                 # |      |----r----|
                 v = (v << r) | (self.buff & ((1 << r) - 1))
@@ -44,6 +37,13 @@ class LZWDecoder:
                     raise PDFEOFError
                 self.buff = ord(x)
                 self.bpos = 0
+            else:
+                # |-----8-bits-----|
+                # |-bpos-|-bits-|  |
+                # |      |----r----|
+                v = (v << bits) | ((self.buff >> (r - bits)) & ((1 << bits) - 1))
+                self.bpos += bits
+                break
         return v
 
     def feed(self, code: int) -> bytes:
