@@ -742,25 +742,6 @@ class PDFDocument:
 
     KEYWORD_OBJ = KWD(b"obj")
 
-    # _initialize_password(password=b'')
-    #   Perform the initialization with a given password.
-    def _initialize_password(self, password: str = "") -> None:
-        assert self.encryption is not None
-        (docid, param) = self.encryption
-        if literal_name(param.get("Filter")) != "Standard":
-            raise PDFEncryptionError("Unknown filter: param=%r" % param)
-        v = int_value(param.get("V", 0))
-        factory = self.security_handler_registry.get(v)
-        if factory is None:
-            raise PDFEncryptionError("Unknown algorithm: param=%r" % param)
-        handler = factory(docid, param, password)
-        self.decipher = handler.decrypt
-        self.is_printable = handler.is_printable()
-        self.is_modifiable = handler.is_modifiable()
-        self.is_extractable = handler.is_extractable()
-        assert self._parser is not None
-        self._parser.fallback = False  # need to read streams with exact length
-
     def _getobj_objstm(self, stream: PDFStream, index: int, objid: int) -> object:
         if stream.objid in self._parsed_objs:
             (objs, n) = self._parsed_objs[stream.objid]
@@ -775,27 +756,6 @@ class PDFDocument:
         except IndexError:
             raise PDFSyntaxError("index too big: %r" % index)
         return obj
-
-    def _get_objects(self, stream: PDFStream) -> Tuple[List[object], int]:
-        if stream.get("Type") is not LITERAL_OBJSTM:
-            if settings.STRICT:
-                raise PDFSyntaxError("Not a stream object: %r" % stream)
-        try:
-            n = cast(int, stream["N"])
-        except KeyError:
-            if settings.STRICT:
-                raise PDFSyntaxError("N is not defined: %r" % stream)
-            n = 0
-        parser = PDFStreamParser(stream.get_data())
-        parser.set_document(self)
-        objs: List[object] = []
-        try:
-            while 1:
-                (_, obj) = parser.nextobject()
-                objs.append(obj)
-        except PSEOF:
-            pass
-        return (objs, n)
 
     def _getobj_parse(self, pos: int, objid: int) -> object:
         assert self._parser is not None
@@ -885,23 +845,6 @@ class PDFDocument:
 
         return search(self.catalog["Outlines"], 0)
 
-    def get_page_labels(self) -> Iterator[str]:
-        """Generate page label strings for the PDF document.
-
-        If the document includes page labels, generates strings, one per page.
-        If not, raises PDFNoPageLabels.
-
-        The resulting iteration is unbounded.
-        """
-        assert self.catalog is not None
-
-        try:
-            page_labels = PageLabels(self.catalog["PageLabels"])
-        except (PDFTypeError, KeyError):
-            raise PDFNoPageLabels
-
-        return page_labels.labels
-
     def lookup_name(self, cat: str, key: Union[str, bytes]) -> Any:
         try:
             names = dict_value(self.catalog["Names"])
@@ -943,33 +886,6 @@ class PDFDocument:
                 raise PDFDestinationNotFound(name)
             obj = d0[name]
         return obj
-
-    # find_xref
-    def find_xref(self, parser: PDFParser) -> int:
-        """Internal function used to locate the first XRef."""
-        # search the last xref table by scanning the file backwards.
-        prev = b""
-        for line in parser.revreadlines():
-            line = line.strip()
-            log.debug("find_xref: %r", line)
-
-            if line == b"startxref":
-                log.debug("xref found: pos=%r", prev)
-
-                if not prev.isdigit():
-                    raise PDFNoValidXRef(f"Invalid xref position: {prev!r}")
-
-                start = int(prev)
-
-                if not start >= 0:
-                    raise PDFNoValidXRef(f"Invalid negative xref position: {start}")
-
-                return start
-
-            if line:
-                prev = line
-
-        raise PDFNoValidXRef("Unexpected EOF")
 
     # read xref table
     def read_xref_from(
