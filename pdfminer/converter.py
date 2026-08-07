@@ -588,12 +588,9 @@ class HTMLConverter(PDFConverter[AnyIO]):
         self.write("</div>")
 
     def put_text(self, text: str, fontname: str, fontsize: float) -> None:
-        font = (fontname, fontsize)
         if font != self._font:
             if self._font is not None:
                 self.write("</span>")
-            # Remove subset tag from fontname, see PDF Reference 5.5.3
-            fontname_without_subset_tag = fontname.split("+")[-1]
             self.write(
                 '<span style="font-family: %s; font-size:%dpx">'
                 % (fontname_without_subset_tag, fontsize * self.scale * self.fontscale),
