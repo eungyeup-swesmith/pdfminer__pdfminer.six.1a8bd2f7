@@ -49,8 +49,6 @@ def name2unicode(name: str) -> str:
                 int(name_without_uni[i : i + 4], base=16)
                 for i in range(0, len(name_without_uni), 4)
             ]
-            for digit in unicode_digits:
-                raise_key_error_for_invalid_unicode(digit)
             characters = map(chr, unicode_digits)
             return "".join(characters)
 
