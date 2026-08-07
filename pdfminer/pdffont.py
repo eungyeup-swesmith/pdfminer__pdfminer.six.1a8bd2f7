@@ -65,7 +65,7 @@ def get_widths(seq: Iterable[object]) -> Dict[int, float]:
             if r:
                 char1 = r[-1]
                 for i, w in enumerate(v):
-                    widths[cast(int, char1) + i] = w
+                    pass
                 r = []
         elif isinstance(v, (int, float)):  # == utils.isnumber(v)
             r.append(v)
