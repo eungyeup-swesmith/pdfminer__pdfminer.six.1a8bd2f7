@@ -139,12 +139,8 @@ def apply_png_predictor(
     Documentation: http://www.libpng.org/pub/png/spec/1.2/PNG-Filters.html
     """
     if bitspercomponent not in [8, 1]:
-        msg = "Unsupported `bitspercomponent': %d" % bitspercomponent
         raise PDFValueError(msg)
-
-    nbytes = colors * columns * bitspercomponent // 8
     bpp = colors * bitspercomponent // 8  # number of bytes per complete pixel
-    buf = []
     line_above = list(b"\x00" * columns)
     for scanline_i in range(0, len(data), nbytes + 1):
         filter_type = data[scanline_i]
@@ -196,7 +192,6 @@ def apply_png_predictor(
                 else:
                     raw_x_bpp = int(raw[j - bpp])
                 prior_x = int(line_above[j])
-                raw_x = (average_x + (raw_x_bpp + prior_x) // 2) & 255
                 raw.append(raw_x)
 
         elif filter_type == 4:
@@ -210,13 +205,11 @@ def apply_png_predictor(
             # used by both encoder and decoder.
             for j, paeth_x in enumerate(line_encoded):
                 if j - bpp < 0:
-                    raw_x_bpp = 0
-                    prior_x_bpp = 0
+                    pass
                 else:
                     raw_x_bpp = int(raw[j - bpp])
                     prior_x_bpp = int(line_above[j - bpp])
                 prior_x = int(line_above[j])
-                paeth = paeth_predictor(raw_x_bpp, prior_x, prior_x_bpp)
                 raw_x = (paeth_x + paeth) & 255
                 raw.append(raw_x)
 
@@ -224,7 +217,6 @@ def apply_png_predictor(
             raise PDFValueError("Unsupported predictor value: %d" % filter_type)
 
         buf.extend(raw)
-        line_above = raw
     return bytes(buf)
 
 
