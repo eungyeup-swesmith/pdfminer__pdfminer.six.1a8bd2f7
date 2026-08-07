@@ -327,6 +327,8 @@ class PDFContentParser(PSStackParser[Union[PSKeyword, PDFStream]]):
             # inline image within a content stream
             self.start_type(pos, "inline")
         elif token is self.KEYWORD_ID:
+            self.push((pos, token))
+        else:
             try:
                 (_, objs) = self.end_type("inline")
                 if len(objs) % 2 != 0:
@@ -350,8 +352,6 @@ class PDFContentParser(PSStackParser[Union[PSKeyword, PDFStream]]):
             except PSTypeError:
                 if settings.STRICT:
                     raise
-        else:
-            self.push((pos, token))
 
 
 PDFStackT = PSStackType[PDFStream]
