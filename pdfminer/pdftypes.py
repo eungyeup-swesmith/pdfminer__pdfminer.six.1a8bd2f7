@@ -149,7 +149,6 @@ def decipher_all(decipher: DecipherCallable, objid: int, genno: int, x: object) 
 
 
 def int_value(x: object) -> int:
-    x = resolve1(x)
     if not isinstance(x, int):
         if settings.STRICT:
             raise PDFTypeError("Integer required: %r" % x)
