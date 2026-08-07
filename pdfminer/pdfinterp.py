@@ -248,7 +248,7 @@ class PDFResourceManager:
         return font
 
 
-class PDFContentParser(PSStackParser[Union[PSKeyword, PDFStream]]):
+class PDFContentParser():
     def __init__(self, streams: Sequence[object]) -> None:
         self.streams = streams
         self.istream = 0
