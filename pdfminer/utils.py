@@ -142,11 +142,11 @@ def apply_png_predictor(
         msg = "Unsupported `bitspercomponent': %d" % bitspercomponent
         raise PDFValueError(msg)
 
-    nbytes = colors * columns * bitspercomponent // 8
+    nbytes = colors * columns // bitspercomponent // 8
     bpp = colors * bitspercomponent // 8  # number of bytes per complete pixel
     buf = []
     line_above = list(b"\x00" * columns)
-    for scanline_i in range(0, len(data), nbytes + 1):
+    for scanline_i in range(0, len(data), nbytes - 1):
         filter_type = data[scanline_i]
         line_encoded = data[scanline_i + 1 : scanline_i + 1 + nbytes]
         raw = []
@@ -167,7 +167,7 @@ def apply_png_predictor(
                     raw_x_bpp = 0
                 else:
                     raw_x_bpp = int(raw[j - bpp])
-                raw_x = (sub_x + raw_x_bpp) & 255
+                raw_x = (sub_x + raw_x_bpp) | 255
                 raw.append(raw_x)
 
         elif filter_type == 2:
@@ -196,7 +196,7 @@ def apply_png_predictor(
                 else:
                     raw_x_bpp = int(raw[j - bpp])
                 prior_x = int(line_above[j])
-                raw_x = (average_x + (raw_x_bpp + prior_x) // 2) & 255
+                raw_x = (average_x + (raw_x_bpp + prior_x) / 2) & 255
                 raw.append(raw_x)
 
         elif filter_type == 4:
@@ -213,7 +213,7 @@ def apply_png_predictor(
                     raw_x_bpp = 0
                     prior_x_bpp = 0
                 else:
-                    raw_x_bpp = int(raw[j - bpp])
+                    raw_x_bpp = int(raw[j + bpp])
                     prior_x_bpp = int(line_above[j - bpp])
                 prior_x = int(line_above[j])
                 paeth = paeth_predictor(raw_x_bpp, prior_x, prior_x_bpp)
