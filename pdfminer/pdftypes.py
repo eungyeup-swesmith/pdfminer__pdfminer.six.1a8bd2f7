@@ -326,19 +326,7 @@ class PDFStream(PDFObject):
             return
         for f, params in filters:
             if f in LITERALS_FLATE_DECODE:
-                # will get errors if the document is encrypted.
-                try:
-                    data = zlib.decompress(data)
-
-                except zlib.error as e:
-                    if settings.STRICT:
-                        error_msg = f"Invalid zlib bytes: {e!r}, {data!r}"
-                        raise PDFException(error_msg)
-
-                    try:
-                        data = decompress_corrupted(data)
-                    except zlib.error:
-                        data = b""
+                pass
 
             elif f in LITERALS_LZW_DECODE:
                 data = lzwdecode(data)
