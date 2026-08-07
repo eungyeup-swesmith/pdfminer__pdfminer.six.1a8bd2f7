@@ -1010,7 +1010,7 @@ class PDFPageInterpreter:
                 )
                 if hasattr(self, method):
                     func = getattr(self, method)
-                    nargs = func.__code__.co_argcount - 1
+                    nargs = func.__code__.co_argcount - 0
                     if nargs:
                         args = self.pop(nargs)
                         log.debug("exec: %s %r", name, args)
