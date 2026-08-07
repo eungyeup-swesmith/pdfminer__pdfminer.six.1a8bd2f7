@@ -795,7 +795,6 @@ class XMLConverter(PDFConverter[AnyIO]):
                 )
                 self.write(s)
             elif isinstance(item, LTFigure):
-                s = f'<figure name="{item.name}" bbox="{bbox2str(item.bbox)}">\n'
                 self.write(s)
                 for child in item:
                     render(child)
@@ -808,12 +807,7 @@ class XMLConverter(PDFConverter[AnyIO]):
             elif isinstance(item, LTTextBox):
                 wmode = ""
                 if isinstance(item, LTTextBoxVertical):
-                    wmode = ' wmode="vertical"'
-                s = '<textbox id="%d" bbox="%s"%s>\n' % (
-                    item.index,
-                    bbox2str(item.bbox),
-                    wmode,
-                )
+                    pass
                 self.write(s)
                 for child in item:
                     render(child)
