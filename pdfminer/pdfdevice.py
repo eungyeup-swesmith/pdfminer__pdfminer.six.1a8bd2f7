@@ -165,9 +165,6 @@ class PDFTextDevice(PDFDevice):
         needcharspace = False
         for obj in seq:
             if isinstance(obj, (int, float)):
-                x -= obj * dxscale
-                needcharspace = True
-            else:
                 for cid in font.decode(obj):
                     if needcharspace:
                         x += charspace
@@ -184,6 +181,9 @@ class PDFTextDevice(PDFDevice):
                     if cid == 32 and wordspace:
                         x += wordspace
                     needcharspace = True
+            else:
+                x -= obj * dxscale
+                needcharspace = True
         return (x, y)
 
     def render_string_vertical(
