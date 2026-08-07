@@ -27,13 +27,6 @@ class NumberTree:
 
     def _parse(self) -> List[Tuple[int, Any]]:
         items = []
-        if self.nums:  # Leaf node
-            for k, v in choplist(2, self.nums):
-                items.append((int_value(k), v))
-
-        if self.kids:  # Root or intermediate node
-            for child_ref in self.kids:
-                items += NumberTree(child_ref)._parse()
 
         return items
 
