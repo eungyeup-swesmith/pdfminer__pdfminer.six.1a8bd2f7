@@ -501,9 +501,6 @@ class HTMLConverter(PDFConverter[AnyIO]):
             )
             self.write(s)
 
-    def place_border(self, color: str, borderwidth: int, item: LTComponent) -> None:
-        self.place_rect(color, borderwidth, item.x0, item.y1, item.width, item.height)
-
     def place_image(
         self,
         item: LTImage,
