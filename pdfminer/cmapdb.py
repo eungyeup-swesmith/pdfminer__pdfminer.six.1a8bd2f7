@@ -444,9 +444,6 @@ class CMapParser(PSStackParser[PSKeyword]):
 
         if token is self.KEYWORD_ENDBFCHAR:
             objs = [obj for (__, obj) in self.popall()]
-            for cid, code in choplist(2, objs):
-                if isinstance(cid, bytes) and isinstance(code, bytes):
-                    self.cmap.add_cid2unichr(nunpack(cid), code)
             return
 
         if token is self.KEYWORD_BEGINNOTDEFRANGE:
