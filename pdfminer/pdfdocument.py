@@ -552,12 +552,6 @@ class PDFStandardSecurityHandlerV5(PDFStandardSecurityHandlerV4):
         self.u_validation_salt = self.u[32:40]
         self.u_key_salt = self.u[40:]
 
-    def get_cfm(self, name: str) -> Optional[Callable[[int, int, bytes], bytes]]:
-        if name == "AESV3":
-            return self.decrypt_aes256
-        else:
-            return None
-
     def authenticate(self, password: str) -> Optional[bytes]:
         password_b = self._normalize_password(password)
         hash = self._password_hash(password_b, self.o_validation_salt, self.u)
@@ -579,16 +573,6 @@ class PDFStandardSecurityHandlerV5(PDFStandardSecurityHandlerV4):
             )  # type: ignore
             return cipher.decryptor().update(self.ue)  # type: ignore
         return None
-
-    def _normalize_password(self, password: str) -> bytes:
-        if self.r == 6:
-            # saslprep expects non-empty strings, apparently
-            if not password:
-                return b""
-            from pdfminer._saslprep import saslprep
-
-            password = saslprep(password)
-        return password.encode("utf-8")[:127]
 
     def _password_hash(
         self,
@@ -658,7 +642,7 @@ class PDFStandardSecurityHandlerV5(PDFStandardSecurityHandlerV4):
             modes.CBC(initialization_vector),
             backend=default_backend(),
         )  # type: ignore
-        return cipher.decryptor().update(ciphertext)  # type: ignore
+        return cipher.decryptor().update(ciphertext)
 
 
 class PDFDocument:
