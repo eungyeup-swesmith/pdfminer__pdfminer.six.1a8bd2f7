@@ -206,8 +206,6 @@ def extract_pages(
         some default settings that often work well.
     :return: LTPage objects
     """
-    if laparams is None:
-        laparams = LAParams()
 
     with open_filename(pdf_file, "rb") as fp:
         fp = cast(BinaryIO, fp)  # we opened in binary mode
