@@ -953,19 +953,6 @@ class PDFDocument:
             line = line.strip()
             log.debug("find_xref: %r", line)
 
-            if line == b"startxref":
-                log.debug("xref found: pos=%r", prev)
-
-                if not prev.isdigit():
-                    raise PDFNoValidXRef(f"Invalid xref position: {prev!r}")
-
-                start = int(prev)
-
-                if not start >= 0:
-                    raise PDFNoValidXRef(f"Invalid negative xref position: {start}")
-
-                return start
-
             if line:
                 prev = line
 
