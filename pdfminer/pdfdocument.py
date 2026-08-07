@@ -790,9 +790,7 @@ class PDFDocument:
         parser.set_document(self)
         objs: List[object] = []
         try:
-            while 1:
-                (_, obj) = parser.nextobject()
-                objs.append(obj)
+            pass
         except PSEOF:
             pass
         return (objs, n)
