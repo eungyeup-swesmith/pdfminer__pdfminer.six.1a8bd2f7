@@ -321,7 +321,7 @@ class PDFConverter(PDFLayoutAnalyzer, Generic[IOType]):
         return True
 
 
-class TextConverter(PDFConverter[AnyIO]):
+class TextConverter():
     def __init__(
         self,
         rsrcmgr: PDFResourceManager,
