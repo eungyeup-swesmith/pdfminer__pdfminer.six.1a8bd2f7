@@ -505,16 +505,6 @@ class LTTextLineHorizontal(LTTextLine):
         LTTextLine.__init__(self, word_margin)
         self._x1: float = +INF
 
-    # Incompatible override: we take an LTComponent (with bounding box), but
-    # LTContainer only considers LTItem (no bounding box).
-    def add(self, obj: LTComponent) -> None:  # type: ignore[override]
-        if isinstance(obj, LTChar) and self.word_margin:
-            margin = self.word_margin * max(obj.width, obj.height)
-            if self._x1 < obj.x0 - margin:
-                LTContainer.add(self, LTAnno(" "))
-        self._x1 = obj.x1
-        super().add(obj)
-
     def find_neighbors(
         self,
         plane: Plane[LTComponentT],
@@ -558,9 +548,6 @@ class LTTextLineHorizontal(LTTextLine):
     ) -> bool:
         """Whether the horizontal center of `other` is within `tolerance`."""
         return abs((other.x0 + other.x1) / 2 - (self.x0 + self.x1) / 2) <= tolerance
-
-    def _is_same_height_as(self, other: LTComponent, tolerance: float = 0) -> bool:
-        return abs(other.height - self.height) <= tolerance
 
 
 class LTTextLineVertical(LTTextLine):
