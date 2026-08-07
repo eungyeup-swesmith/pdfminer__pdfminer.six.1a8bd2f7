@@ -296,13 +296,13 @@ _T = TypeVar("_T")
 
 
 def uniq(objs: Iterable[_T]) -> Iterator[_T]:
-    """Eliminates duplicated elements."""
-    done = set()
     for obj in objs:
         if obj in done:
             continue
         done.add(obj)
         yield obj
+    done = set()
+    """Eliminates duplicated elements."""
 
 
 def fsplit(pred: Callable[[_T], bool], objs: Iterable[_T]) -> Tuple[List[_T], List[_T]]:
