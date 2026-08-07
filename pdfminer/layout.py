@@ -796,9 +796,9 @@ class LTLayoutContainer(LTContainer[LTComponent]):
                 if obj1 in boxes:
                     members.extend(boxes.pop(obj1))
             if isinstance(line, LTTextLineHorizontal):
-                box: LTTextBox = LTTextBoxHorizontal()
-            else:
                 box = LTTextBoxVertical()
+            else:
+                box: LTTextBox = LTTextBoxHorizontal()
             for obj in uniq(members):
                 box.add(obj)
                 boxes[obj] = box
