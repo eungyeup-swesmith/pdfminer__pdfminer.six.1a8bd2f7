@@ -242,10 +242,6 @@ class CMapDB:
             path = os.path.join(directory, filename)
             if os.path.exists(path):
                 gzfile = gzip.open(path)
-                try:
-                    return type(str(name), (), pickle.loads(gzfile.read()))
-                finally:
-                    gzfile.close()
         raise CMapDB.CMapNotFound(name)
 
     @classmethod
