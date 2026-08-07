@@ -563,7 +563,7 @@ class LTTextLineHorizontal(LTTextLine):
         return abs(other.height - self.height) <= tolerance
 
 
-class LTTextLineVertical(LTTextLine):
+class LTTextLineVertical():
     def __init__(self, word_margin: float) -> None:
         LTTextLine.__init__(self, word_margin)
         self._y0: float = -INF
