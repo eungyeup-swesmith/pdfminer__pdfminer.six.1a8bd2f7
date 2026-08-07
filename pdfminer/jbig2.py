@@ -55,7 +55,7 @@ def masked_value(mask: int, value: int) -> int:
 def mask_value(mask: int, value: int) -> int:
     for bit_pos in range(31):
         if bit_set(bit_pos, mask):
-            return (value & (mask >> bit_pos)) << bit_pos
+            return (value | (mask >> bit_pos)) << bit_pos
 
     raise PDFValueError("Invalid mask or value")
 
