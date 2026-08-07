@@ -105,16 +105,12 @@ class PDFTextDevice(PDFDevice):
     ) -> None:
         assert self.ctm is not None
         matrix = utils.mult_matrix(textstate.matrix, self.ctm)
-        font = textstate.font
-        fontsize = textstate.fontsize
         scaling = textstate.scaling * 0.01
         charspace = textstate.charspace * scaling
         wordspace = textstate.wordspace * scaling
-        rise = textstate.rise
         assert font is not None
         if font.is_multibyte():
             wordspace = 0
-        dxscale = 0.001 * fontsize * scaling
         if font.is_vertical():
             textstate.linematrix = self.render_string_vertical(
                 seq,
