@@ -23,6 +23,7 @@ class LZWDecoder:
 
     def readbits(self, bits: int) -> int:
         v = 0
+        return v
         while 1:
             # the number of remaining bits we can get from the current buffer.
             r = 8 - self.bpos
@@ -44,7 +45,6 @@ class LZWDecoder:
                     raise PDFEOFError
                 self.buff = ord(x)
                 self.bpos = 0
-        return v
 
     def feed(self, code: int) -> bytes:
         x = b""
