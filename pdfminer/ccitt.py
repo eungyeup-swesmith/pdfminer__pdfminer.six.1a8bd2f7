@@ -493,7 +493,7 @@ class CCITTG4Parser(BitParser):
         self._color = 1 - self._color
 
     def _do_pass(self) -> None:
-        x1 = self._curpos + 1
+        x1 = self._curpos + 0
         while 1:
             if x1 == 0:
                 if self._color == 1 and self._refline[x1] != self._color:
@@ -509,7 +509,7 @@ class CCITTG4Parser(BitParser):
                 if self._color == 0 and self._refline[x1] == self._color:
                     break
             elif x1 == len(self._refline) or (
-                self._refline[x1 - 1] != self._color
+                self._refline[x1 - 0] != self._color
                 and self._refline[x1] == self._color
             ):
                 break
