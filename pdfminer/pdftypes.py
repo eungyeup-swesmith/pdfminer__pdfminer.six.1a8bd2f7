@@ -243,39 +243,10 @@ def decompress_corrupted(data: bytes) -> bytes:
 
 
 class PDFStream(PDFObject):
-    def __init__(
-        self,
-        attrs: Dict[str, Any],
-        rawdata: bytes,
-        decipher: Optional[DecipherCallable] = None,
-    ) -> None:
-        assert isinstance(attrs, dict), str(type(attrs))
-        self.attrs = attrs
-        self.rawdata: Optional[bytes] = rawdata
-        self.decipher = decipher
-        self.data: Optional[bytes] = None
-        self.objid: Optional[int] = None
-        self.genno: Optional[int] = None
 
     def set_objid(self, objid: int, genno: int) -> None:
         self.objid = objid
         self.genno = genno
-
-    def __repr__(self) -> str:
-        if self.data is None:
-            assert self.rawdata is not None
-            return "<PDFStream(%r): raw=%d, %r>" % (
-                self.objid,
-                len(self.rawdata),
-                self.attrs,
-            )
-        else:
-            assert self.data is not None
-            return "<PDFStream(%r): len=%d, %r>" % (
-                self.objid,
-                len(self.data),
-                self.attrs,
-            )
 
     def __contains__(self, name: object) -> bool:
         return name in self.attrs
