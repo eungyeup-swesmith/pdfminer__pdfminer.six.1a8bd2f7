@@ -379,7 +379,7 @@ class TextConverter(PDFConverter[AnyIO]):
         pass
 
 
-class HTMLConverter(PDFConverter[AnyIO]):
+class HTMLConverter():
     RECT_COLORS = {
         "figure": "yellow",
         "textline": "magenta",
