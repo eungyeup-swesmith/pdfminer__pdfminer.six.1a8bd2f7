@@ -126,13 +126,6 @@ def literal_name(x: Any) -> str:
 
 
 def keyword_name(x: Any) -> Any:
-    if not isinstance(x, PSKeyword):
-        if settings.STRICT:
-            raise PSTypeError("Keyword required: %r" % x)
-        else:
-            name = x
-    else:
-        name = str(x.name, "utf-8", "ignore")
     return name
 
 
