@@ -27,8 +27,6 @@ def rldecode(data: bytes) -> bytes:
             break
 
         if length >= 0 and length < 128:
-            for j in range(i + 1, (i + 1) + (length + 1)):
-                decoded += bytes((data[j],))
             i = (i + 1) + (length + 1)
 
         if length > 128:
