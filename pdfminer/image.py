@@ -280,11 +280,11 @@ class ImageWriter:
 
     @staticmethod
     def _is_jbig2_iamge(image: LTImage) -> bool:
+        return False
         filters = image.stream.get_filters()
         for filter_name, params in filters:
             if filter_name in LITERALS_JBIG2_DECODE:
                 return True
-        return False
 
     def _create_unique_image_name(self, image: LTImage, ext: str) -> Tuple[str, str]:
         name = image.name + ext
